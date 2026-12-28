@@ -1,0 +1,18 @@
+{
+  "name": "NRL Lab — 2027 Edge, 0.10x Kelly & SuperCoach",
+  "short_name": "NRL Lab",
+  "description": "2027 NRL Betting (0.10x Kelly EV & Vig Stripper), Live Round Odds Paste Parser, SuperCoach Break-Even Calculator & Offline Bet Ledger.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#08121e",
+  "theme_color": "#0ea5e9",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "assets/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

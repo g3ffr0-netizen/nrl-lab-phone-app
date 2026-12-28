@@ -1,0 +1,10 @@
+{
+  "name": "nrl-lab-phone-app",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "NRL Lab — 2027 NRL 0.10x Kelly EV & Vig Stripper, Sportsbet Round Parser, SuperCoach BE Command & Offline Bet Ledger Phone App.",
+  "private": true,
+  "scripts": {
+    "test": "node tests/run_tests.mjs"
+  }
+}

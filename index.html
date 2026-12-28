@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <meta name="theme-color" content="#0ea5e9" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>NRL Lab — 2027 Edge, 0.10x Kelly &amp; SuperCoach</title>
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="src/styles.css" />
+</head>
+<body>
+<div class="app-shell">
+  <header class="topbar">
+    <div class="brand-row">
+      <div>
+        <div class="brand-title">🏉 NRL Lab · 2027 Command</div>
+        <div class="brand-sub">18-Team Season (incl. Perth Bears) · 0.10× Kelly EV &amp; Vig Stripper · SuperCoach</div>
+      </div>
+      <div id="bankPill" class="bank-pill">Bankroll: $1,000</div>
+    </div>
+  </header>
+
+  <!-- TAB 1: 2027 ROUND SLATE & SPORTSBET PASTE PARSER -->
+  <section id="tab-slate" class="tab-panel active">
+    <div class="card">
+      <div class="brand-row">
+        <h2 class="section-title">🏉 2027 Round 1 Slate (Sportsbet H2H)</h2>
+        <button id="btnTogglePaste" class="btn btn-gold" style="min-height:36px;padding:6px 12px;" type="button">📋 Paste Next Round Odds</button>
+      </div>
+      <p class="hint">Every game automatically strips the bookie's <strong>Vig / Overround %</strong> to show true fair win probabilities. Tap <strong>Analyze EV →</strong> on any game to run 0.10× Kelly sizing!</p>
+
+      <div id="pasteBox" style="display:none;flex-direction:column;gap:8px;background:#071524;border:1px solid #38bdf8;border-radius:12px;padding:10px;">
+        <div class="hint">Copy-paste any Sportsbet NRL round page right here (Round 2, 3, 4...) and tap <strong>Parse Matches</strong>:</div>
+        <textarea id="pasteInput" rows="5" placeholder="Paste Sportsbet NRL matches &amp; odds here..."></textarea>
+        <div class="btn-row">
+          <button id="btnParsePaste" class="btn btn-primary" type="button">⚡ Parse Matches &amp; Load Slate</button>
+          <button id="btnResetR1" class="btn" type="button">Reset to 2027 Round 1</button>
+        </div>
+      </div>
+
+      <div id="slateStatus" class="status-bar"></div>
+      <div id="matchList" class="match-list"></div>
+    </div>
+  </section>
+
+  <!-- TAB 2: EV, VIG STRIPPER & 0.10x KELLY CALCULATOR -->
+  <section id="tab-kelly" class="tab-panel">
+    <div class="card">
+      <h2 class="section-title">💰 0.10× Kelly EV &amp; Vig Stripper</h2>
+      <p class="hint">Compare your <strong>Soft Bookie Odds</strong> (e.g. Sportsbet/TAB) against a <strong>Sharp Market</strong> (or your own Fair Win %) to find disciplined <strong>+EV bets</strong> with a hard 2.5% max stake cap.</p>
+
+      <div class="field">
+        <label for="calcMatch">Match / Selection Label</label>
+        <input id="calcMatch" type="text" value="Parramatta Eels (vs Gold Coast Titans)" />
+      </div>
+
+      <div class="grid-3">
+        <div class="field">
+          <label for="calcBookieOdds">Your Bookie Odds ($)</label>
+          <input id="calcBookieOdds" type="number" step="0.01" min="1.01" value="2.32" />
+        </div>
+        <div class="field">
+          <label for="calcFairProb">Your Fair Win Prob (%)</label>
+          <input id="calcFairProb" type="number" step="0.5" min="1" max="99" value="46.0" />
+        </div>
+        <div class="field">
+          <label for="calcBankroll">Bankroll ($)</label>
+          <input id="calcBankroll" type="number" step="50" min="10" value="1000" />
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="field">
+          <label for="calcKellyFrac">Kelly Multiplier (Safe = 0.10×)</label>
+          <select id="calcKellyFrac">
+            <option value="0.10" selected>0.10× Kelly (Conservative / Recommended)</option>
+            <option value="0.25">0.25× Quarter Kelly (Moderate)</option>
+            <option value="0.50">0.50× Half Kelly (Aggressive)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="calcSharpHome">Quick 2-Way Sharp Vig Stripper (Home / Away)</label>
+          <div class="btn-row" style="gap:6px;">
+            <input id="calcSharpHome" type="number" step="0.01" placeholder="Sharp Home e.g. 1.65" style="flex:1;" />
+            <input id="calcSharpAway" type="number" step="0.01" placeholder="Sharp Away e.g. 2.25" style="flex:1;" />
+          </div>
+        </div>
+      </div>
+
+      <div class="btn-row">
+        <button id="btnStripSharp" class="btn" type="button">Apply Sharp No-Vig Prob (Home)</button>
+        <button id="btnStripSharpAway" class="btn" type="button">Apply Sharp No-Vig Prob (Away)</button>
+      </div>
+
+      <div id="kellyResult" class="result-box"></div>
+
+      <button id="btnLogCalcBet" class="btn btn-green" type="button">+ Log This Bet to My Offline Ledger</button>
+      <div id="kellyStatus" class="status-bar"></div>
+    </div>
+  </section>
+
+  <!-- TAB 3: SUPERCOACH NRL COMMAND -->
+  <section id="tab-sc" class="tab-panel">
+    <div class="card">
+      <h2 class="section-title">🏆 SuperCoach NRL Break-Even &amp; Cash Cow Calc</h2>
+      <p class="hint">Check whether a player is about to spike in cash or bleed value before locking in your weekly trades!</p>
+
+      <div class="grid-3">
+        <div class="field">
+          <label for="scPrice">Current Price ($)</label>
+          <input id="scPrice" type="number" step="1000" value="285000" />
+        </div>
+        <div class="field">
+          <label for="scBe">Break-Even (BE)</label>
+          <input id="scBe" type="number" value="18" />
+        </div>
+        <div class="field">
+          <label for="scProj">Projected Score</label>
+          <input id="scProj" type="number" value="62" />
+        </div>
+      </div>
+
+      <div id="scResult" class="result-box"></div>
+    </div>
+
+    <div class="card">
+      <h3 class="section-title">📋 Weekly Captain / VC &amp; Trade Notes (Saved Offline)</h3>
+      <div class="grid-2">
+        <div class="field">
+          <label for="scCaptain">Captain (C)</label>
+          <input id="scCaptain" type="text" />
+        </div>
+        <div class="field">
+          <label for="scVc">Vice-Captain Loop (VC)</label>
+          <input id="scVc" type="text" />
+        </div>
+      </div>
+      <div class="field">
+        <label for="scNotes">Trade Watchlist / Cash Cows</label>
+        <textarea id="scNotes" rows="3"></textarea>
+      </div>
+      <button id="btnSaveSc" class="btn btn-primary" type="button">Save SuperCoach Plan</button>
+      <div id="scStatus" class="status-bar"></div>
+    </div>
+  </section>
+
+  <!-- TAB 4: BETTING LEDGER & ROI PROOF -->
+  <section id="tab-ledger" class="tab-panel">
+    <div class="card">
+      <h2 class="section-title">📊 Betting Ledger &amp; Discipline Proof</h2>
+      <p class="hint">Track every single bet offline on your phone — settle Wins &amp; Losses in 1 tap to watch your real ROI %.</p>
+
+      <div class="stat-grid">
+        <div class="stat-card"><div id="stProfit" class="stat-val">$0</div><div class="stat-lbl">Net Profit</div></div>
+        <div class="stat-card"><div id="stRoi" class="stat-val">0%</div><div class="stat-lbl">Real ROI</div></div>
+        <div class="stat-card"><div id="stWinRate" class="stat-val">0%</div><div class="stat-lbl">Win Rate</div></div>
+        <div class="stat-card"><div id="stRecord" class="stat-val">0-0</div><div class="stat-lbl">W-L (Pend)</div></div>
+      </div>
+
+      <div id="ledgerList" class="match-list"></div>
+      <button id="btnClearLedger" class="btn btn-danger" type="button">Clear All Bets</button>
+    </div>
+  </section>
+</div>
+
+<nav class="bottom-nav">
+  <button class="nav-btn active" data-tab="tab-slate" type="button"><span class="ico">🏉</span>2027 Slate</button>
+  <button class="nav-btn" data-tab="tab-kelly" type="button"><span class="ico">💰</span>EV / Kelly</button>
+  <button class="nav-btn" data-tab="tab-sc" type="button"><span class="ico">🏆</span>SuperCoach</button>
+  <button class="nav-btn" data-tab="tab-ledger" type="button"><span class="ico">📊</span>Ledger</button>
+</nav>
+
+<script type="module" src="src/app.js"></script>
+</body>
+</html>
