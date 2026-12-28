@@ -21,6 +21,7 @@
       </div>
       <div id="bankPill" class="bank-pill">Bankroll: $1,000</div>
     </div>
+    <button id="btnOpenGuide" class="btn" style="width:100%;background:rgba(251,191,36,0.16);border-color:rgba(251,191,36,0.65);color:#fde68a;" type="button">📖 How to Use NRL Lab (Plain-English Guide to Everything)</button>
   </header>
 
   <!-- TAB 1: 2027 ROUND SLATE & SPORTSBET PASTE PARSER -->
@@ -59,22 +60,22 @@
 
       <div class="grid-3">
         <div class="field">
-          <label for="calcBookieOdds">Your Bookie Odds ($)</label>
+          <label for="calcBookieOdds">Your Bookie Odds ($) <button class="help-q" type="button" data-tip="Your Bookie Odds: The decimal price your Aussie bookie (e.g. Sportsbet, TAB, Ladbrokes) is offering right now.">?</button></label>
           <input id="calcBookieOdds" type="number" step="0.01" min="1.01" value="2.32" />
         </div>
         <div class="field">
-          <label for="calcFairProb">Your Fair Win Prob (%)</label>
+          <label for="calcFairProb">Your Fair Win Prob (%) <button class="help-q" type="button" data-tip="Fair Win Prob (%): Your honest estimate of how often this team wins (or auto-filled by stripping the vig from a sharp market below!).">?</button></label>
           <input id="calcFairProb" type="number" step="0.5" min="1" max="99" value="46.0" />
         </div>
         <div class="field">
-          <label for="calcBankroll">Bankroll ($)</label>
+          <label for="calcBankroll">Bankroll ($) <button class="help-q" type="button" data-tip="Bankroll ($): Your total season NRL betting bank — 0.10x Kelly sizes every bet safely as a tiny % of this bankroll.">?</button></label>
           <input id="calcBankroll" type="number" step="50" min="10" value="1000" />
         </div>
       </div>
 
       <div class="grid-2">
         <div class="field">
-          <label for="calcKellyFrac">Kelly Multiplier (Safe = 0.10×)</label>
+          <label for="calcKellyFrac">Kelly Multiplier <button class="help-q" type="button" data-tip="0.10x Kelly: A battle-tested conservative staking rule that grows your bankroll on +EV bets while protecting you from cold streaks (hard-capped at 2.5% max per bet!).">?</button></label>
           <select id="calcKellyFrac">
             <option value="0.10" selected>0.10× Kelly (Conservative / Recommended)</option>
             <option value="0.25">0.25× Quarter Kelly (Moderate)</option>
@@ -82,7 +83,7 @@
           </select>
         </div>
         <div class="field">
-          <label for="calcSharpHome">Quick 2-Way Sharp Vig Stripper (Home / Away)</label>
+          <label for="calcSharpHome">2-Way Sharp Vig Stripper <button class="help-q" type="button" data-tip="Sharp Vig Stripper: Enter both sides from a sharp exchange/bookie (e.g. Betfair/Pinnacle) to strip their margin and reveal the true fair win probability!">?</button></label>
           <div class="btn-row" style="gap:6px;">
             <input id="calcSharpHome" type="number" step="0.01" placeholder="Sharp Home e.g. 1.65" style="flex:1;" />
             <input id="calcSharpAway" type="number" step="0.01" placeholder="Sharp Away e.g. 2.25" style="flex:1;" />
@@ -114,11 +115,11 @@
           <input id="scPrice" type="number" step="1000" value="285000" />
         </div>
         <div class="field">
-          <label for="scBe">Break-Even (BE)</label>
+          <label for="scBe">Break-Even (BE) <button class="help-q" type="button" data-tip="Break-Even (BE): The exact score a player needs this week just to hold their current price. Score ABOVE BE = price rises (cash cow!). Score BELOW BE = price drops!">?</button></label>
           <input id="scBe" type="number" value="18" />
         </div>
         <div class="field">
-          <label for="scProj">Projected Score</label>
+          <label for="scProj">Projected Score <button class="help-q" type="button" data-tip="Projected Score: What you expect the player to score this round based on minutes, role, and matchup.">?</button></label>
           <input id="scProj" type="number" value="62" />
         </div>
       </div>
@@ -172,6 +173,64 @@
   <button class="nav-btn" data-tab="tab-sc" type="button"><span class="ico">🏆</span>SuperCoach</button>
   <button class="nav-btn" data-tab="tab-ledger" type="button"><span class="ico">📊</span>Ledger</button>
 </nav>
+
+<!-- PLAIN-ENGLISH HOW-TO GUIDE MODAL -->
+<div id="guideModal" class="modal-backdrop">
+  <div class="modal-box">
+    <div class="brand-row">
+      <h3 class="section-title">📖 How to Use NRL Lab (Complete Guide)</h3>
+      <button id="btnCloseGuideTop" class="btn" style="min-height:36px;padding:6px 12px;" type="button">✕</button>
+    </div>
+    <p class="hint">Everything in plain English — zero finance jargon, built to stop bookies draining your bankroll and help you crush SuperCoach!</p>
+
+    <div class="guide-card">
+      <strong style="color:#fde68a;">1. 🏉 2027 Slate Tab (Match Odds &amp; Weekly Paste)</strong>
+      <div class="hint">• Every match shows the bookie's <strong>Bookie Vig %</strong> (their hidden margin — usually 4–6%) and the true <strong>No-Vig Fair % &amp; Odds</strong>.</div>
+      <div class="hint">• Each new round (Round 2, 3, 4...), tap <strong>📋 Paste Next Round Odds</strong>, copy-paste the Sportsbet NRL page straight in, and tap <strong>⚡ Parse Matches</strong> to load all 9 games in 1 second!</div>
+      <div class="hint">• Tap <strong>EV Calc →</strong> on any team to send that game straight into the Kelly calculator.</div>
+      <button class="btn btn-primary" data-guide-jump="tab-slate" style="min-height:36px;padding:6px 10px;" type="button">Go to 2027 Slate →</button>
+    </div>
+
+    <div class="guide-card">
+      <strong style="color:#fde68a;">2. 💰 EV / Kelly Tab (Find Real Value &amp; Size Bets Safely)</strong>
+      <div class="hint">• <strong>How you beat bookies:</strong> Only bet when your bookie's odds are BETTER than the true fair odds (that's <strong>+EV / Positive Expected Value</strong>).</div>
+      <div class="hint">• Enter your <strong>Bookie Odds</strong>, then either type your honest <strong>Fair Win Prob %</strong> OR enter a sharp market (like Betfair/Pinnacle) in the <strong>Sharp Vig Stripper</strong> and tap <strong>Apply Sharp No-Vig Prob</strong>.</div>
+      <div class="hint">• If the box turns <strong style="color:#6ee7b7;">GREEN (+EV VALUE)</strong>, it tells you the exact safe <strong>0.10× Kelly Stake ($)</strong> (capped at 2.5% max bankroll so one upset never hurts you). If it stays <strong style="color:#fca5a5;">RED (PASS)</strong>, keep your money in your pocket!</div>
+      <button class="btn btn-green" data-guide-jump="tab-kelly" style="min-height:36px;padding:6px 10px;" type="button">Go to EV / Kelly Calc →</button>
+    </div>
+
+    <div class="guide-card">
+      <strong style="color:#fde68a;">3. 🏆 SuperCoach Tab (Break-Evens &amp; Cash Cows)</strong>
+      <div class="hint">• Type any player's <strong>Current Price</strong>, their weekly <strong>Break-Even (BE)</strong>, and your <strong>Projected Score</strong>.</div>
+      <div class="hint">• <strong>Simple rule:</strong> Score ABOVE Break-Even = their price jumps (buy cheap cash cows early!). Score BELOW Break-Even = their price drops (sell peaked cows to upgrade to keepers!).</div>
+      <div class="hint">• Save your weekly <strong>Captain (C)</strong>, <strong>VC Loop</strong>, and trade notes right on your phone (works 100% offline!).</div>
+      <button class="btn btn-gold" data-guide-jump="tab-sc" style="min-height:36px;padding:6px 10px;" type="button">Go to SuperCoach →</button>
+    </div>
+
+    <div class="guide-card">
+      <strong style="color:#fde68a;">4. 📊 Ledger Tab (Honest Profit &amp; ROI Proof)</strong>
+      <div class="hint">• Tap <strong>+ Log This Bet</strong> from the EV/Kelly tab before kickoff. After full-time, tap <strong>✅ Win</strong> or <strong>❌ Loss</strong>.</div>
+      <div class="hint">• Tracks your real <strong>Net Profit ($)</strong>, <strong>ROI %</strong>, and <strong>Win Rate</strong> all season so you always know if your system is actually making money!</div>
+      <button class="btn" data-guide-jump="tab-ledger" style="min-height:36px;padding:6px 10px;" type="button">Go to Ledger →</button>
+    </div>
+
+    <div class="guide-card">
+      <strong style="color:#7dd3fc;">📚 Quick Plain-English Glossary</strong>
+      <div class="hint"><strong>• Vig / Overround:</strong> The bookie's built-in tax (e.g. $1.92 vs $1.92 instead of fair $2.00 vs $2.00 = 4.17% vig).</div>
+      <div class="hint"><strong>• +EV (Expected Value):</strong> The average % profit you make over the long run when you get better odds than the true probability.</div>
+      <div class="hint"><strong>• 0.10× Kelly:</strong> A super-safe fractional staking formula — bets more when your edge is huge, bets $0 when there is no edge.</div>
+      <div class="hint"><strong>• ROI %:</strong> Return on Investment = Net Profit ÷ Total Staked. Anything above +3% to +8% long-term is sharp pro territory!</div>
+    </div>
+
+    <button id="btnCloseGuide" class="btn btn-primary" type="button">Got It — Let's Crush 2027!</button>
+  </div>
+</div>
+
+<!-- FLOATING ? TIP TOAST -->
+<div id="tipToast" class="tip-toast" role="status" aria-live="polite">
+  <span id="tipText"></span>
+  <button id="btnCloseTip" class="tip-close" type="button" aria-label="Close tip">✕</button>
+</div>
 
 <script type="module" src="src/app.js"></script>
 </body>

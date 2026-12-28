@@ -271,6 +271,37 @@ document.getElementById("btnClearLedger").addEventListener("click", () => {
   renderLedger();
 });
 
+// Guide Modal & Tap-Friendly ? Help Badges
+const guideModal = document.getElementById("guideModal");
+document.getElementById("btnOpenGuide").addEventListener("click", () => guideModal.classList.add("open"));
+document.getElementById("btnCloseGuide").addEventListener("click", () => guideModal.classList.remove("open"));
+document.getElementById("btnCloseGuideTop").addEventListener("click", () => guideModal.classList.remove("open"));
+document.querySelectorAll("[data-guide-jump]").forEach((btn) => {
+  btn.addEventListener("click", () => {
+    guideModal.classList.remove("open");
+    switchTab(btn.dataset.guideJump);
+  });
+});
+
+const tipToast = document.getElementById("tipToast");
+const tipText = document.getElementById("tipText");
+let tipHideTimer = null;
+
+document.querySelectorAll(".help-q").forEach((btn) => {
+  btn.addEventListener("click", (e) => {
+    e.preventDefault();
+    e.stopPropagation();
+    tipText.textContent = btn.dataset.tip || "";
+    tipToast.classList.add("show");
+    if (tipHideTimer) clearTimeout(tipHideTimer);
+    tipHideTimer = setTimeout(() => tipToast.classList.remove("show"), 7500);
+  });
+});
+document.getElementById("btnCloseTip").addEventListener("click", () => {
+  tipToast.classList.remove("show");
+  if (tipHideTimer) clearTimeout(tipHideTimer);
+});
+
 // Boot
 calcBankroll.value = String(ledger.bankroll || 1000);
 calcKellyFrac.value = String(ledger.kellyFraction || 0.10);

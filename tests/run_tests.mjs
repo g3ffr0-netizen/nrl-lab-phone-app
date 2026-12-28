@@ -59,8 +59,10 @@ assert.equal(ledgerStats.roiPct, 15.0);
 const sc = estimateSuperCoachPriceChange({ currentPrice: 285000, breakEven: 18, projectedScore: 68 });
 assert.ok(sc.delta > 20000);
 
-// 5. Offline PWA check (zero external CDNs in index.html)
+// 5. Offline PWA & Complete How-To Guide check (zero external CDNs in index.html)
 const html = fs.readFileSync(path.join(root, "index.html"), "utf8");
 assert.ok(!/https?:\/\//i.test(html), "index.html must have zero external CDNs");
+assert.ok(html.includes("How to Use NRL Lab (Complete Guide)"));
+assert.ok((html.match(/class="help-q"/g) || []).length >= 6, "Expected tap-friendly ? help badges");
 
 console.log("ALL NRL LAB PHONE APP TESTS PASSED! (18 Teams incl. Perth Bears, Round 1 Parser, Vig Stripper, 0.10x Kelly, SuperCoach BE)");
